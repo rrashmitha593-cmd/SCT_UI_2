@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App - Dark Mode</title>
+
+    <style>
+        /* Light Mode Colors */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #222;
+            --card-bg: #f3f3f3;
+            --toggle-bg: #ccc;
+        }
+
+        /* Dark Mode Colors */
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #eaeaea;
+            --card-bg: #1e1e1e;
+            --toggle-bg: #4CAF50;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            transition: 0.3s ease;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .toggle-text {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 55px;
+            height: 28px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0;
+            right: 0; bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: 0.4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+        }
+
+        input:checked + .slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        /* NEWS UI */
+        .news-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .title {
+            margin-bottom: 20px;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .news-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Toggle Switch -->
+    <div class="toggle-container">
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider round"></span>
+        </label>
+        <p class="toggle-text">Theme</p>
+    </div>
+
+    <!-- News App UI -->
+    <div class="news-container">
+        <h1 class="title">Daily News</h1>
+
+        <div class="news-card">
+            <img src="https://picsum.photos/800/400" alt="News Image">
+            <h2>Breaking: Technology is Changing Fast</h2>
+            <p>
+                Technology is evolving rapidly, bringing new innovations every day. 
+                Experts say the next decade will transform communication, automation, and daily life.
+            </p>
+        </div>
+
+        <div class="news-card">
+            <img src="https://picsum.photos/800/401" alt="News Image">
+            <h2>India's Startups Growing Strong</h2>
+            <p>
+                The Indian startup ecosystem continues to grow, with new opportunities 
+                emerging in AI, fintech, and green technologies.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let toggle = document.getElementById("darkModeToggle");
+
+        toggle.addEventListener("change", function () {
+            document.body.classList.toggle("dark-mode");
+        });
+    </script>
+
+</body>
+</html>
